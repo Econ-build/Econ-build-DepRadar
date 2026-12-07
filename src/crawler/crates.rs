@@ -12,7 +12,7 @@
 //!
 //! * send a descriptive User-Agent naming the tool and a contact — the
 //!   crawler uses [`crate::net::DEFAULT_USER_AGENT`], which identifies
-//!   DepRadar and links the repository;
+//!   Econ-build-DepRadar and links the repository;
 //! * make at most one request per second.
 //!
 //! Both are enforced in [`PoliteClient`], not here: the rate limit is a
@@ -229,7 +229,7 @@ mod tests {
     fn fast_client() -> PoliteClient {
         PoliteClient::new(
             Duration::from_millis(1),
-            "DepRadar test agent",
+            "Econ-build-DepRadar test agent",
             Duration::from_secs(5),
         )
         .unwrap()

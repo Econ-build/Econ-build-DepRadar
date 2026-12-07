@@ -32,7 +32,7 @@ Taken from `ci.yml` as of this writing:
 | `lint` | `cargo fmt --all -- --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings` |
 | `test` | `cargo test --workspace --locked`; `cargo test -p deprader --features async --locked` |
 | `contract-wasm` | `cargo build -p deprader-router --target wasm32v1-none --release --locked` |
-| `self-scan` | `cargo build --locked --bin depradar`, then `./target/debug/depradar --fail-on critical scan <f>` for `Cargo.lock`, `client/package-lock.json`, `frontend/package-lock.json` |
+| `self-scan` | `cargo build --locked --bin Econ-build-DepRadar`, then `./target/Econ-build/Econ-build-DepRadar --fail-on critical scan <f>` for `Cargo.lock`, `client/package-lock.json`, `frontend/package-lock.json` |
 | `client` | in `client/`: `npm ci`; `npm run typecheck` |
 | `frontend` | in `frontend/`: `npm ci`; `npx oxlint --deny-warnings`; `npm run typecheck`; `npm test`; `npm run build` |
 
@@ -83,9 +83,9 @@ step "contract-wasm"
 cargo build -p deprader-router --target wasm32v1-none --release --locked
 
 step "self-scan"
-cargo build --locked --bin depradar
+cargo build --locked --bin Econ-build-DepRadar
 for lockfile in Cargo.lock client/package-lock.json frontend/package-lock.json; do
-  ./target/debug/depradar --fail-on critical scan "$lockfile"
+  ./target/Econ-build/Econ-build-DepRadar --fail-on critical scan "$lockfile"
 done
 
 step "client"

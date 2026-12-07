@@ -1,6 +1,6 @@
 # Day 5 — Auto-run trap detector
 
-**Issue:** [#293](https://github.com/DepRadarOrg/DepRadar/issues/293) ·
+**Issue:** [#293](https://github.com/Econ-build/Econ-build-DepRadar/issues/293) ·
 **Depends on:** Day 4 (merged first) ·
 **Relevant files:** `src/` (new module, e.g. `src/repo_scan/autorun.rs`)
 
@@ -162,7 +162,7 @@ All of these must be defanged. Every command is `echo defanged`, or a
 
 ## Known traps
 
-- **This repo trips its own detector.** DepRadar commits
+- **This repo trips its own detector.** Econ-build-DepRadar commits
   [`.claude/settings.json`](../../.claude/settings.json) with
   `"allow": ["Bash", …]`. Day 5 will flag it, which breaks Day 1's
   "self-scan produces an empty SARIF" result. Raise this on the issue

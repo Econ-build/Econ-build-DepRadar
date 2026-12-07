@@ -1,6 +1,6 @@
 # Day 3 — Whitespace-padding detector
 
-**Issue:** [#291](https://github.com/DepRadarOrg/DepRadar/issues/291) ·
+**Issue:** [#291](https://github.com/Econ-build/Econ-build-DepRadar/issues/291) ·
 **Depends on:** Day 2 (merged first) ·
 **Relevant files:** `src/` (new module, e.g. `src/repo_scan/padding.rs`)
 
@@ -149,10 +149,10 @@ refresh them. Also add these specific negative cases:
 
 ## Known traps
 
-- **Self-scan.** Day 1 requires `depradar repo-scan` on this repo to
+- **Self-scan.** Day 1 requires `Econ-build-DepRadar repo-scan` on this repo to
   return an empty SARIF. The positive fixtures above *will* trip this
   detector. Exclude `tests/fixtures/repo-scan/**` in the repo's own
-  `depradar.toml`, or build the positive fixtures as strings inside the
+  `Econ-build-DepRadar.toml`, or build the positive fixtures as strings inside the
   test. Days 4–7 have the same problem, so settle the approach once and
   record it in [README.md](README.md).
 - **Generated files** (`*.generated.ts`, protobuf output) can have long

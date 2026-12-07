@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run RepoGuard repo-scan
-        uses: DepRadarOrg/DepRadar@main
+        uses: Econ-build/Econ-build-DepRadar@main
         with:
           path: '.'
           sarif-file: 'repo-scan.sarif'

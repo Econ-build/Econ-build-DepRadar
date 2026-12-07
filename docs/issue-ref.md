@@ -4,7 +4,7 @@ Every bounty on the router carries an `issue_ref` string (up to 256 bytes,
 see `MAX_REF_LEN` in
 [`contracts/deprader_router/src/lib.rs`](../contracts/deprader_router/src/lib.rs)).
 The contract treats it as opaque text. To let the scanner, the CLI and the
-dashboard link a bounty back to the finding it pays for, DepRadar uses one
+dashboard link a bounty back to the finding it pays for, Econ-build-DepRadar uses one
 standard format for refs built from a finding:
 
 ```text

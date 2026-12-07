@@ -345,7 +345,7 @@ mod tests {
     fn fast_client() -> PoliteClient {
         PoliteClient::new(
             Duration::from_millis(1),
-            "DepRadar test agent",
+            "Econ-build-DepRadar test agent",
             Duration::from_secs(5),
         )
         .unwrap()

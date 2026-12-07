@@ -2,7 +2,7 @@ use assert_cmd::Command;
 
 #[test]
 fn version_includes_semver_and_build_commit() {
-    let output = Command::cargo_bin("depradar")
+    let output = Command::cargo_bin("Econ-build-DepRadar")
         .unwrap()
         .arg("--version")
         .assert()
@@ -12,7 +12,7 @@ fn version_includes_semver_and_build_commit() {
         .clone();
     let version = String::from_utf8(output).unwrap();
     let version = version.trim();
-    let prefix = format!("depradar {} (", env!("CARGO_PKG_VERSION"));
+    let prefix = format!("Econ-build-DepRadar {} (", env!("CARGO_PKG_VERSION"));
     assert!(
         version.starts_with(&prefix),
         "unexpected version output: {version}"

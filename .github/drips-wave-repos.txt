@@ -1,2 +1,2 @@
-# Repositories to include in the DepRadar Drips Wave sweep.
-DepRadarOrg/DepRadar
+# Repositories to include in the Econ-build-DepRadar Drips Wave sweep.
+Econ-build/Econ-build-DepRadar

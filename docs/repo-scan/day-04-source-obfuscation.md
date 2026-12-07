@@ -1,6 +1,6 @@
 # Day 4 — Obfuscation detector over repository source
 
-**Issue:** [#292](https://github.com/DepRadarOrg/DepRadar/issues/292) ·
+**Issue:** [#292](https://github.com/Econ-build/Econ-build-DepRadar/issues/292) ·
 **Depends on:** Day 3 (merged first) ·
 **Relevant file:** `src/behavioral/obfuscation.rs`
 
@@ -14,7 +14,7 @@ its own profile.
 
 **Acceptance tests:**
 - Packed or encoded loaders are flagged.
-- Committed bundles that `depradar.toml` lists are ignored.
+- Committed bundles that `Econ-build-DepRadar.toml` lists are ignored.
 
 ## What exists today
 
@@ -32,7 +32,7 @@ on these signals:
 It reports a file at a score of 4 or more (`OBFUSCATION_THRESHOLD`) and
 rates 8 or more as high. `scan_tree` only looks at `.js`, `.mjs` and `.cjs`,
 skips files over 5 MiB, and walks with `collect_files`, which ignores
-`.gitignore` and `depradar.toml`.
+`.gitignore` and `Econ-build-DepRadar.toml`.
 
 ## Tasks
 
@@ -142,7 +142,7 @@ length. No real loader.
 
 **Negative (must not flag):**
 - `dist/bundle.js`: a minified, high-scoring file listed under `bundles` in
-  a test `depradar.toml`. It must be ignored by this detector, but Day 3's
+  a test `Econ-build-DepRadar.toml`. It must be ignored by this detector, but Day 3's
   detector must still see it.
 - `dist/other.js`: the same file *not* listed under `bundles`. This one is
   scored, so it is a positive. It shows the skip is config-driven.
@@ -153,9 +153,9 @@ length. No real loader.
 ## Known traps
 
 - **Self-scan.** The positive fixtures will trip this detector on
-  DepRadar's own repo. Use the same approach Day 3 picked (exclude
+  Econ-build-DepRadar's own repo. Use the same approach Day 3 picked (exclude
   `tests/fixtures/repo-scan/**`, or build the fixtures in the test).
-- **`frontend/` and `client/` in this repo.** Running on DepRadar itself
+- **`frontend/` and `client/` in this repo.** Running on Econ-build-DepRadar itself
   will scan them. Check that they produce nothing. If they do, tune the
   profile; don't add an exclude to make the result disappear.
 

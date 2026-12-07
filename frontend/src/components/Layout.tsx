@@ -19,7 +19,7 @@ const NAV_LINKS: { key: string; to?: string; href?: string; labelKey: string; cl
   { key: "new", to: "/new", labelKey: "nav.newBounty" },
   { key: "leaderboard", to: "/leaderboard", labelKey: "nav.leaderboard" },
   { key: "about", to: "/about", labelKey: "nav.about" },
-  { key: "github", href: "https://github.com/DepRadarOrg/DepRadar", labelKey: "nav.github", className: "btn btn-ghost" },
+  { key: "github", href: "https://github.com/Econ-build/Econ-build-DepRadar", labelKey: "nav.github", className: "btn btn-ghost" },
 ];
 
 /**
@@ -82,7 +82,7 @@ export function Layout() {
             <span className="brand-mark" aria-hidden>
               <span className="brand-sweep" />
             </span>
-            DepRadar
+            Econ-build-DepRadar
           </Link>
           <nav className="topbar-meta">
             {NAV_LINKS.map(({ key, to, href, labelKey, className = "btn btn-ghost" }) =>

@@ -6,7 +6,7 @@ Part of the [RepoGuard roadmap](../ROADMAP.md), Phase 1, Day 2.
 
 ## Problem
 
-After Day 1, `depradar repo-scan` walks a repository but has no rules, so it never reports anything. The quickest useful detection is matching exact, published indicators of compromise for known campaigns: strings, file names and package names. That kind of rule rarely produces false positives, and it's how security teams usually share what they've learned about a campaign.
+After Day 1, `Econ-build-DepRadar repo-scan` walks a repository but has no rules, so it never reports anything. The quickest useful detection is matching exact, published indicators of compromise for known campaigns: strings, file names and package names. That kind of rule rarely produces false positives, and it's how security teams usually share what they've learned about a campaign.
 
 ## Goal
 
@@ -31,7 +31,7 @@ After Day 1, `depradar repo-scan` walks a repository but has no rules, so it nev
 
 ### Format: TOML
 
-Use TOML rather than JSON. The project already uses it for `depradar.toml` and has the `toml` crate, and TOML allows comments, which rule authors need for citing sources and explaining why a marker is specific. Load it with `serde` and `#[serde(deny_unknown_fields)]`, the same way `ProjectConfig` is loaded, so a typo in a rule file fails loudly.
+Use TOML rather than JSON. The project already uses it for `Econ-build-DepRadar.toml` and has the `toml` crate, and TOML allows comments, which rule authors need for citing sources and explaining why a marker is specific. Load it with `serde` and `#[serde(deny_unknown_fields)]`, the same way `ProjectConfig` is loaded, so a typo in a rule file fails loudly.
 
 ```toml
 # data/ioc/<campaign>.toml
@@ -139,7 +139,7 @@ Fixtures go under `tests/fixtures/repo-scan/ioc/polinrider/`.
 
 Add a short `tests/fixtures/repo-scan/ioc/README.md` saying the fixtures are defanged and why they contain these strings, so a reviewer or an antivirus alert doesn't mistake them for real malware.
 
-Remember the #289 self-scan test: DepRadar's own tree must still produce an empty SARIF. Make sure the exclusion of `tests/fixtures/**` (agreed in #289) covers these files, and that `data/ioc/polinrider.toml` itself doesn't match its own markers. Either exclude `data/ioc/**` from the default walk or skip `.toml` files in `data/ioc/`.
+Remember the #289 self-scan test: Econ-build-DepRadar's own tree must still produce an empty SARIF. Make sure the exclusion of `tests/fixtures/**` (agreed in #289) covers these files, and that `data/ioc/polinrider.toml` itself doesn't match its own markers. Either exclude `data/ioc/**` from the default walk or skip `.toml` files in `data/ioc/`.
 
 ## Acceptance Criteria Mapping
 
@@ -168,7 +168,7 @@ fn polinrider_negative_fixtures_are_clean() {
 }
 ```
 
-Also add a CLI-level test: `depradar --format json repo-scan <positive>` exits non-zero, and the JSON contains `"campaign": "PolinRider"`.
+Also add a CLI-level test: `Econ-build-DepRadar --format json repo-scan <positive>` exits non-zero, and the JSON contains `"campaign": "PolinRider"`.
 
 ### Loader tests
 
@@ -195,7 +195,7 @@ cargo test --workspace --locked
 - [ ] Defanged positive fixture per indicator, plus negative near-misses
 - [ ] Pack-driven "every indicator is flagged" test and negative test
 - [ ] Loader error tests
-- [ ] Self-scan of DepRadar still yields empty SARIF
+- [ ] Self-scan of Econ-build-DepRadar still yields empty SARIF
 - [ ] PROGRESS.md entry, PR description includes `Closes #290`
 
 ## Notes

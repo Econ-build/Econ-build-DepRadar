@@ -490,7 +490,7 @@ pub fn get_vulnerability(id: &str) -> Result<OsvVulnerability, OsvClientError> {
 /// Fetches the full advisory for `id` via `GET /v1/vulns/{id}`, honouring
 /// the [`OSV_BASE_URL_ENV`] override.
 ///
-/// This is the entry point the CLI uses for `depradar explain <advisory-id>`;
+/// This is the entry point the CLI uses for `Econ-build-DepRadar explain <advisory-id>`;
 /// it shares the HTTP/parsing logic with [`get_vulnerability`].
 pub fn fetch_vuln(id: &str) -> Result<OsvVulnerability, OsvClientError> {
     get_vulnerability(id)

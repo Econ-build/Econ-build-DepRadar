@@ -1,6 +1,6 @@
 # Day 7 — Disguised-file detector
 
-**Issue:** [#295](https://github.com/DepRadarOrg/DepRadar/issues/295) ·
+**Issue:** [#295](https://github.com/Econ-build/Econ-build-DepRadar/issues/295) ·
 **Depends on:** Day 6 (merged first) ·
 **Relevant file:** `src/behavioral/binaries.rs`
 

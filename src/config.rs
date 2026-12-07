@@ -1,6 +1,6 @@
-//! Project-level configuration read from `depradar.toml`.
+//! Project-level configuration read from `Econ-build-DepRadar.toml`.
 //!
-//! When the `depradar scan` command runs it looks for a `depradar.toml` file
+//! When the `Econ-build-DepRadar scan` command runs it looks for a `Econ-build-DepRadar.toml` file
 //! in the working directory. If one is found, its values are used as defaults
 //! for every flag that the file supports. CLI flags always win over file
 //! values, and file values win over built-in defaults.
@@ -8,7 +8,7 @@
 //! # File format
 //!
 //! ```toml
-//! # depradar.toml
+//! # Econ-build-DepRadar.toml
 //!
 //! # Severity level at which the run exits with code 1.
 //! # Accepted values: "low", "medium", "high", "critical", "none"
@@ -21,7 +21,7 @@
 //! format = "text"
 //!
 //! # Glob patterns for paths to skip. The patterns are matched against every
-//! # lockfile path that depradar would otherwise scan.
+//! # lockfile path that Econ-build-DepRadar would otherwise scan.
 //! # Default: []
 //! exclude = ["vendor/**", "third_party/**"]
 //!
@@ -48,11 +48,11 @@ use std::path::Path;
 
 use serde::Deserialize;
 
-/// Name of the project config file depradar looks for in the working
+/// Name of the project config file Econ-build-DepRadar looks for in the working
 /// directory.
-pub const CONFIG_FILE_NAME: &str = "depradar.toml";
+pub const CONFIG_FILE_NAME: &str = "Econ-build-DepRadar.toml";
 
-/// The severity level at which `depradar scan` exits with code 1.
+/// The severity level at which `Econ-build-DepRadar scan` exits with code 1.
 ///
 /// The variants are ordered from least to most severe so that `>=` comparisons
 /// work correctly.
@@ -96,7 +96,7 @@ impl std::str::FromStr for FailOn {
     }
 }
 
-/// An ecosystem name as accepted in `depradar.toml`.
+/// An ecosystem name as accepted in `Econ-build-DepRadar.toml`.
 ///
 /// Each variant maps to the corresponding [`crate::model::Ecosystem`] value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
@@ -146,7 +146,7 @@ impl std::str::FromStr for ConfigEcosystem {
     }
 }
 
-/// The output format for `depradar scan`, as accepted in `depradar.toml`.
+/// The output format for `Econ-build-DepRadar scan`, as accepted in `Econ-build-DepRadar.toml`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum ConfigFormat {
@@ -179,7 +179,7 @@ impl std::str::FromStr for ConfigFormat {
 }
 
 /// Typosquat detection settings from the `[typosquat]` section of
-/// `depradar.toml`.
+/// `Econ-build-DepRadar.toml`.
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct TyposquatConfig {
@@ -189,7 +189,7 @@ pub struct TyposquatConfig {
     pub allow: Vec<String>,
 }
 
-/// Contents of a `depradar.toml` file.
+/// Contents of a `Econ-build-DepRadar.toml` file.
 ///
 /// Every field is optional; missing fields fall back to the built-in default.
 /// CLI flags override whichever fields they correspond to.
@@ -231,7 +231,7 @@ impl ProjectConfig {
     }
 }
 
-/// Errors that can occur when loading a `depradar.toml`.
+/// Errors that can occur when loading a `Econ-build-DepRadar.toml`.
 #[derive(Debug)]
 pub enum ConfigError {
     /// The file could not be read.
@@ -259,7 +259,7 @@ impl std::error::Error for ConfigError {
     }
 }
 
-/// Tries to load `depradar.toml` from `dir`.
+/// Tries to load `Econ-build-DepRadar.toml` from `dir`.
 ///
 /// Returns `Ok(None)` when no config file exists in `dir` — that is not an
 /// error. Returns `Err` only when the file exists but cannot be read or

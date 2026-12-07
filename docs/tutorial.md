@@ -1,12 +1,12 @@
 # Tutorial: Report Your First Typosquat
 
-This tutorial walks you through the complete process: finding a typosquat with DepRadar's scanner, reporting it to the registry, and claiming a bounty on Stellar testnet.
+This tutorial walks you through the complete process: finding a typosquat with Econ-build-DepRadar's scanner, reporting it to the registry, and claiming a bounty on Stellar testnet.
 
 By the end you'll have scanned a package, understood the finding, reported it, created a bounty, submitted a claim, and seen it paid out.
 
 ## Prerequisites
 
-- **Rust toolchain** (for building from source) or a [prebuilt CLI release](https://github.com/DepRadarOrg/DepRadar/releases/latest)
+- **Rust toolchain** (for building from source) or a [prebuilt CLI release](https://github.com/Econ-build/Econ-build-DepRadar/releases/latest)
 - **Node.js 22+** (for the testnet client)
 - **Stellar testnet account** with XLM from the [friendbot faucet](https://laboratory.stellar.org/#account-creator?network=test)
 - **stellar-cli** installed: `cargo install --locked stellar-cli`
@@ -38,13 +38,13 @@ Let's scan a known typosquat. Create a test `package-lock.json`:
 Run the scanner:
 
 ```sh
-cargo run --bin depradar -- scan package-lock.json
+cargo run --bin Econ-build-DepRadar -- scan package-lock.json
 ```
 
 Or with a prebuilt binary:
 
 ```sh
-depradar scan package-lock.json
+Econ-build-DepRadar scan package-lock.json
 ```
 
 **Expected output:**
@@ -69,7 +69,7 @@ The scanner flagged `expresss` as a typosquat of `express` (one extra `s`). The 
 For JSON output with all details:
 
 ```sh
-depradar scan package-lock.json --format json
+Econ-build-DepRadar scan package-lock.json --format json
 ```
 
 ## Step 2: Verify the Finding
@@ -90,7 +90,7 @@ If the package is still live on npm, report it:
 2. Select "I want to report malware"
 3. Provide:
    - Package name: `expresss`
-   - Reason: "Typosquat of `express` (edit distance 1, detected by DepRadar scanner)"
+   - Reason: "Typosquat of `express` (edit distance 1, detected by Econ-build-DepRadar scanner)"
    - Evidence: link to your scan output, screenshot, or a GitHub gist with the lockfile and result
 
 npm typically responds within 1–3 business days. If they unpublish it, great — the finding is confirmed. If not, document their response.
@@ -176,7 +176,7 @@ npm start -- --bounty-id 1
 }
 ```
 
-Or visit the [dashboard](https://depradarorg.github.io/DepRadar/) and find your bounty in the list.
+Or visit the [dashboard](https://Econ-build/Econ-build-DepRadar/) and find your bounty in the list.
 
 ## Step 5: Submit a Claim
 
@@ -296,7 +296,7 @@ You'll see the `create_bounty`, `submit_claim`, and `release` calls in the contr
 
 ## Step 8: Try the Dashboard
 
-Open the [DepRadar dashboard](https://depradarorg.github.io/DepRadar/) in your browser. You'll see:
+Open the [Econ-build-DepRadar dashboard](https://Econ-build/Econ-build-DepRadar/) in your browser. You'll see:
 
 - **Home page**: all bounties, with live stats (total paid out, bounties funded, claims submitted)
 - **Bounty list**: filter by Open / Paid Out / Refunded
@@ -315,7 +315,7 @@ The dashboard is read-only — it doesn't need your wallet and can't create or c
 
 ## Next Steps
 
-- Scan your own projects: `depradar scan path/to/package-lock.json`
+- Scan your own projects: `Econ-build-DepRadar scan path/to/package-lock.json`
 - Try other detection types: the scanner also checks for CVEs (`--offline` to skip OSV)
 - Explore the contract's [threat model](threat-model.md) and [architecture](architecture.md)
 - Read the [FAQ](FAQ.md) for common questions
@@ -350,9 +350,9 @@ Make sure the package name is in the lockfile exactly as it appears on the regis
 
 | Task | Command |
 |------|---------|
-| Scan a lockfile | `depradar scan <lockfile>` |
-| JSON output | `depradar scan <lockfile> --format json` |
-| Fail on high severity | `depradar scan <lockfile> --fail-on high` |
+| Scan a lockfile | `Econ-build-DepRadar scan <lockfile>` |
+| JSON output | `Econ-build-DepRadar scan <lockfile> --format json` |
+| Fail on high severity | `Econ-build-DepRadar scan <lockfile> --fail-on high` |
 | Generate a testnet key | `stellar keys generate <name> --network testnet` |
 | Fund a testnet account | `stellar keys fund <name> --network testnet` |
 | Create a bounty | `stellar contract invoke --id <contract> --source <identity> --network testnet -- create_bounty --creator <identity> --issue_ref "<ref>" --amount <stroops> --token <token> --deadline <timestamp>` |
@@ -362,8 +362,8 @@ Make sure the package name is in the lockfile exactly as it appears on the regis
 
 ## Resources
 
-- [DepRadar GitHub](https://github.com/DepRadarOrg/DepRadar)
+- [Econ-build-DepRadar GitHub](https://github.com/Econ-build/Econ-build-DepRadar)
 - [Testnet contract](https://stellar.expert/explorer/testnet/contract/CCPRQANY467KKE4ROKCNW6TH3LY3EPVFRXIXJ5V4VCYHLJKWZPOZYQJQ)
-- [Dashboard](https://depradarorg.github.io/DepRadar/)
+- [Dashboard](https://Econ-build/Econ-build-DepRadar/)
 - [Stellar Laboratory](https://laboratory.stellar.org/)
 - [Stellar CLI docs](https://developers.stellar.org/docs/tools/stellar-cli)

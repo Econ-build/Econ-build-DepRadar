@@ -2,7 +2,7 @@
 
 //! # deprader_router
 //!
-//! On-chain bounty router for DepRadar. A creator locks funds against a
+//! On-chain bounty router for Econ-build-DepRadar. A creator locks funds against a
 //! security finding, researchers submit claims with a reference to their
 //! proof, and the admin either releases the bounty to one specific claim or
 //! rejects bad claims. If nobody is paid, the creator can reclaim the funds

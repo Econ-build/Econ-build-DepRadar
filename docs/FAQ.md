@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-This FAQ answers common questions about DepRadar, its bounty program, and how to report findings. For full details, see the [README](../README.md), the contract source, and [SECURITY.md](../SECURITY.md).
+This FAQ answers common questions about Econ-build-DepRadar, its bounty program, and how to report findings. For full details, see the [README](../README.md), the contract source, and [SECURITY.md](../SECURITY.md).
 
 ## General
 
@@ -8,9 +8,9 @@ This FAQ answers common questions about DepRadar, its bounty program, and how to
 
 The README and deployment notes describe which networks the project targets. Check the README's deployment section for the currently supported network and contract addresses. Do not assume a deployment is production-ready unless the README says so explicitly. Testnet and mainnet addresses should never be mixed up when reporting issues.
 
-### What is DepRadar?
+### What is Econ-build-DepRadar?
 
-DepRadar is a dependency-radar project. The README describes its goals, components, and how the contract and off-chain pieces fit together. Start there for an overview.
+Econ-build-DepRadar is a dependency-radar project. The README describes its goals, components, and how the contract and off-chain pieces fit together. Start there for an overview.
 
 ### Where do I start contributing?
 

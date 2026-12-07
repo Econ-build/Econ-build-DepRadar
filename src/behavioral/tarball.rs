@@ -666,7 +666,7 @@ mod tests {
             .create();
         let client = PoliteClient::new(
             std::time::Duration::from_millis(1),
-            "DepRadar test agent",
+            "Econ-build-DepRadar test agent",
             std::time::Duration::from_secs(5),
         )
         .unwrap();

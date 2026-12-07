@@ -2,7 +2,7 @@
   "name": "vulnerable-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Deliberately vulnerable demo fixture for DepRadar. Do not use in production.",
+  "description": "Deliberately vulnerable demo fixture for Econ-build-DepRadar. Do not use in production.",
   "license": "MIT",
   "dependencies": {
     "lodash": "4.17.4",

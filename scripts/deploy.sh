@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Deploy the DepRadar router contract to a Stellar network.
+# Deploy the Econ-build-DepRadar router contract to a Stellar network.
 #
 # Usage:
 #   scripts/deploy.sh [--network <network>] [--source <identity>] [--admin <address>]

@@ -1,4 +1,4 @@
-# DepRadar developer tasks
+# Econ-build-DepRadar developer tasks
 # Run `just --list` to see all available recipes.
 
 # Default recipe: list available recipes

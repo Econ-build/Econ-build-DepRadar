@@ -30,7 +30,7 @@ TOP_N = 1000
 NPM_TOP_N = 5000
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "popular-packages"
 METADATA_PATH = DATA_DIR / "generated-at.json"
-USER_AGENT = "DepRadar dataset updater (https://github.com/DepRadarOrg/DepRadar)"
+USER_AGENT = "Econ-build-DepRadar dataset updater (https://github.com/Econ-build/Econ-build-DepRadar)"
 
 NPM_SOURCE = "https://raw.githubusercontent.com/wooorm/npm-high-impact/main/lib/top-download.js"
 PYPI_SOURCE = "https://hugovk.dev/top-pypi-packages/top-pypi-packages.min.json"

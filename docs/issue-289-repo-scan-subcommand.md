@@ -1,10 +1,10 @@
-# Issue #289 — RepoGuard Day 1: `depradar repo-scan [PATH]`
+# Issue #289 — RepoGuard Day 1: `Econ-build-DepRadar repo-scan [PATH]`
 
 Part of the [RepoGuard roadmap](../ROADMAP.md), Phase 1, Day 1.
 
 ## Problem
 
-Every existing `depradar` mode starts from a lockfile. The PolinRider campaign (see ROADMAP.md) hid its payload in the repository's own files: build configs, `.vscode/tasks.json`, `package.json` scripts and fake font files. None of those show up in a dependency graph, so DepRadar can't see them today.
+Every existing `Econ-build-DepRadar` mode starts from a lockfile. The PolinRider campaign (see ROADMAP.md) hid its payload in the repository's own files: build configs, `.vscode/tasks.json`, `package.json` scripts and fake font files. None of those show up in a dependency graph, so Econ-build-DepRadar can't see them today.
 
 ## Goal
 
@@ -16,8 +16,8 @@ Add a `repo-scan` subcommand that walks a repository's files and emits findings 
 |---|---|
 | `src/repo/mod.rs` (new) | `walk()`, `RepoFinding`, `RepoReport`, and a `Rule` trait for later days |
 | `src/lib.rs` | `pub mod repo;` |
-| `src/bin/depradar.rs` | `Command::RepoScan { path, exclude }`; add `Format::Sarif` |
-| `src/config.rs` | `ConfigFormat::Sarif` so `format = "sarif"` works in `depradar.toml` |
+| `src/bin/Econ-build-DepRadar.rs` | `Command::RepoScan { path, exclude }`; add `Format::Sarif` |
+| `src/config.rs` | `ConfigFormat::Sarif` so `format = "sarif"` works in `Econ-build-DepRadar.toml` |
 | `src/report/sarif.rs` | A `repo_to_sarif(&RepoReport)` alongside `to_sarif` |
 | `Cargo.toml` | Add `ignore` (for `.gitignore`) and possibly `globset` |
 | `tests/repo_scan.rs` (new) | CLI and walker tests |
@@ -30,7 +30,7 @@ Add a `repo-scan` subcommand that walks a repository's files and emits findings 
 ### What exists today and what's missing
 
 - **Walking:** `pipeline::scan_dir` does a hand-rolled `read_dir` walk that skips `SKIPPED_DIRS` (`node_modules`, `.git`, `target`, `dist`). It does **not** read `.gitignore`.
-- **Exclude globs:** `is_excluded`/`glob_match` in `src/bin/depradar.rs` is a minimal matcher that lives in the binary, not the library.
+- **Exclude globs:** `is_excluded`/`glob_match` in `src/bin/Econ-build-DepRadar.rs` is a minimal matcher that lives in the binary, not the library.
 - **Report formats:** the CLI `Format` enum has only `Text` and `Json`. `report::sarif::to_sarif` exists, but it takes a lockfile `Report` of package `Finding`s and is only called from tests. There is no `--format sarif` yet.
 
 So Day 1 needs a file-level finding type, a SARIF path for it, and a `.gitignore`-aware walker.
@@ -64,7 +64,7 @@ Notes:
 - Don't follow symlinks (matches `scan_dir`).
 - Sort the output so reports are deterministic.
 
-**Exclude semantics.** `depradar.toml`'s `exclude` doc says "Paths are matched relative to the scanned root". Both `ignore`'s overrides and `globset` use gitignore-style globs, which differ slightly from the existing `glob_match` (e.g. a bare `*.min.js` matches at any depth). Document whichever behaviour you ship in the `--exclude` help text. Ideally move the matcher into the library so `scan` and `repo-scan` agree.
+**Exclude semantics.** `Econ-build-DepRadar.toml`'s `exclude` doc says "Paths are matched relative to the scanned root". Both `ignore`'s overrides and `globset` use gitignore-style globs, which differ slightly from the existing `glob_match` (e.g. a bare `*.min.js` matches at any depth). Document whichever behaviour you ship in the `--exclude` help text. Ideally move the matcher into the library so `scan` and `repo-scan` agree.
 
 ### Finding type
 
@@ -121,13 +121,13 @@ RepoScan {
     #[arg(default_value = ".")]
     path: PathBuf,
     /// Glob patterns for paths to skip (may be repeated). Overrides
-    /// `exclude` in `depradar.toml`.
+    /// `exclude` in `Econ-build-DepRadar.toml`.
     #[arg(long = "exclude", value_name = "GLOB")]
     exclude: Vec<String>,
 },
 ```
 
-Load `depradar.toml` from `path` the same way `scan` does (`ResolvedConfig`), so `format`, `fail_on` and `exclude` all apply. Exit codes match `scan`: `0` for clean or below `--fail-on`, `1` for findings at or above `--fail-on`, `2` for usage or IO errors.
+Load `Econ-build-DepRadar.toml` from `path` the same way `scan` does (`ResolvedConfig`), so `format`, `fail_on` and `exclude` all apply. Exit codes match `scan`: `0` for clean or below `--fail-on`, `1` for findings at or above `--fail-on`, `2` for usage or IO errors.
 
 ## Fixtures
 
@@ -137,19 +137,19 @@ Fixtures go under `tests/fixtures/repo-scan/`. Following the roadmap principle, 
 |---|---|
 | `clean/` | A small normal project (`package.json`, `src/index.js`, `.vscode/settings.json`). Must produce zero findings. |
 | `gitignored/` | Contains `.gitignore` listing `ignored.js`, plus `ignored.js`. Assert `ignored.js` is never walked. |
-| `excluded/` | `depradar.toml` with `exclude = ["vendor/**"]` and a `vendor/` file. Assert it's skipped, and that `--exclude` overrides the file. |
+| `excluded/` | `Econ-build-DepRadar.toml` with `exclude = ["vendor/**"]` and a `vendor/` file. Assert it's skipped, and that `--exclude` overrides the file. |
 | `positive/` | A file that a test-only `Rule` flags (e.g. a rule matching the literal `DEPRADAR-TEST-MARKER`). This proves findings reach every reporter without waiting for real rules. |
 
-Put the test-only rule in the test file, not the library. Note that `.gitignore` files inside `tests/fixtures/` are real ignore files, and git honours them for the DepRadar repo itself. Commit the ignored fixture file with `git add -f`, and check that `git status` is clean afterwards.
+Put the test-only rule in the test file, not the library. Note that `.gitignore` files inside `tests/fixtures/` are real ignore files, and git honours them for the Econ-build-DepRadar repo itself. Commit the ignored fixture file with `git add -f`, and check that `git status` is clean afterwards.
 
 ## Acceptance Criteria Mapping
 
-### Running on DepRadar itself → empty, valid SARIF
+### Running on Econ-build-DepRadar itself → empty, valid SARIF
 
 ```rust
 #[test]
 fn repo_scan_of_depradar_itself_is_empty_valid_sarif() {
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .args(["--format", "sarif", "repo-scan", env!("CARGO_MANIFEST_DIR")])
         .output().unwrap();
     assert!(output.status.success());
@@ -159,7 +159,7 @@ fn repo_scan_of_depradar_itself_is_empty_valid_sarif() {
 }
 ```
 
-This test will also stop later rule packs from flagging DepRadar's own fixtures. Those fixtures live under `tests/fixtures/`, so either have a `depradar.toml` at the repo root exclude `tests/fixtures/**`, or have the test pass `--exclude tests/fixtures/**`. Pick one and document it, because #290's IOC fixtures will contain every marker on purpose.
+This test will also stop later rule packs from flagging Econ-build-DepRadar's own fixtures. Those fixtures live under `tests/fixtures/`, so either have a `Econ-build-DepRadar.toml` at the repo root exclude `tests/fixtures/**`, or have the test pass `--exclude tests/fixtures/**`. Pick one and document it, because #290's IOC fixtures will contain every marker on purpose.
 
 ### Positive and negative fixtures
 

@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 publish = false
-description = "The DepRadar typosquat scorer compiled to WebAssembly for the dashboard"
+description = "The Econ-build-DepRadar typosquat scorer compiled to WebAssembly for the dashboard"
 
 [lib]
 crate-type = ["cdylib", "rlib"]

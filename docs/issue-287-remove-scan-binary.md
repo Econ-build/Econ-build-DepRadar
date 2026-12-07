@@ -2,18 +2,18 @@
 
 ## Problem
 
-`src/bin/scan.rs` is a leftover from before the `depradar` CLI existed. It does the same job as two `depradar` subcommands:
+`src/bin/scan.rs` is a leftover from before the `Econ-build-DepRadar` CLI existed. It does the same job as two `Econ-build-DepRadar` subcommands:
 
 | Legacy | Replacement |
 |---|---|
-| `scan <package-name>` | `depradar name <package-name>` |
-| `scan <lockfile>` | `depradar scan <lockfile>` |
+| `scan <package-name>` | `Econ-build-DepRadar name <package-name>` |
+| `scan <lockfile>` | `Econ-build-DepRadar scan <lockfile>` |
 
-It has printed `warning: \`scan\` is deprecated; …` to stderr for a while. Keeping it means a third binary to build and ship, plus a second code path for ignore-file loading that can drift from the `depradar` one.
+It has printed `warning: \`scan\` is deprecated; …` to stderr for a while. Keeping it means a third binary to build and ship, plus a second code path for ignore-file loading that can drift from the `Econ-build-DepRadar` one.
 
 ## Goal
 
-Delete the binary and everything that only exists because of it, so `cargo build` produces exactly two binaries: `depradar` and `osv`.
+Delete the binary and everything that only exists because of it, so `cargo build` produces exactly two binaries: `Econ-build-DepRadar` and `osv`.
 
 ## Affected Files
 
@@ -21,8 +21,8 @@ Delete the binary and everything that only exists because of it, so `cargo build
 |---|---|
 | `src/bin/scan.rs` | Delete |
 | `tests/cli.rs` | Remove `name_output_matches_the_legacy_scan_binary` (uses `Command::cargo_bin("scan")`) |
-| `CONTRIBUTING.md` | `cargo run --bin scan -- expresss` → `cargo run --bin depradar -- name expresss` |
-| `README.md` | Line ~304 mentions `cargo run --bin scan`; reword to `depradar name` |
+| `CONTRIBUTING.md` | `cargo run --bin scan -- expresss` → `cargo run --bin Econ-build-DepRadar -- name expresss` |
+| `README.md` | Line ~304 mentions `cargo run --bin scan`; reword to `Econ-build-DepRadar name` |
 | `PROGRESS.md` | Add entry noting the removal |
 
 Leave the historical PROGRESS.md entry (line ~371) and the old `docs/issue-24-*.md` design note alone. They describe what happened at the time and aren't usage instructions.
@@ -35,12 +35,12 @@ Leave the historical PROGRESS.md entry (line ~371) and the old `docs/issue-24-*.
 
 ### Replacing the legacy-parity test
 
-`name_output_matches_the_legacy_scan_binary` checks that `depradar name expresss` and `scan expresss` print the same thing. Once `scan` is gone there's nothing to compare against. Remove the test, but keep its useful assertion by checking that the `depradar name` output still contains `likely typosquat`, if no other test already covers that:
+`name_output_matches_the_legacy_scan_binary` checks that `Econ-build-DepRadar name expresss` and `scan expresss` print the same thing. Once `scan` is gone there's nothing to compare against. Remove the test, but keep its useful assertion by checking that the `Econ-build-DepRadar name` output still contains `likely typosquat`, if no other test already covers that:
 
 ```rust
 #[test]
 fn name_flags_a_known_typosquat() {
-    let output = depradar().args(["name", "expresss"]).output().unwrap();
+    let output = Econ-build-DepRadar().args(["name", "expresss"]).output().unwrap();
     assert!(output.status.success());
     assert!(String::from_utf8_lossy(&output.stdout).contains("likely typosquat"));
 }
@@ -60,17 +60,17 @@ Pay particular attention to `.github/workflows/` and any release packaging scrip
 
 ## Acceptance Criteria Mapping
 
-### `cargo build` produces only `depradar` and `osv`
+### `cargo build` produces only `Econ-build-DepRadar` and `osv`
 
 ```bash
 cargo build
-ls target/debug/ | grep -E '^(depradar|osv|scan)$'
+ls target/debug/ | grep -E '^(Econ-build-DepRadar|osv|scan)$'
 # expected:
-# depradar
+# Econ-build-DepRadar
 # osv
 ```
 
-If you want this checked automatically, `cargo metadata --format-version 1 --no-deps` lists every target. Asserting that the `bin` targets are exactly `{depradar, osv}` makes a cheap test, but it isn't required.
+If you want this checked automatically, `cargo metadata --format-version 1 --no-deps` lists every target. Asserting that the `bin` targets are exactly `{Econ-build-DepRadar, osv}` makes a cheap test, but it isn't required.
 
 ### CI
 
@@ -87,11 +87,11 @@ cargo test --workspace --locked
 - [ ] Update `CONTRIBUTING.md` dev-setup command
 - [ ] Update the `README.md` mention
 - [ ] Grep workflows and scripts for the `scan` binary name
-- [ ] Confirm `target/debug/` has only `depradar` and `osv`
+- [ ] Confirm `target/debug/` has only `Econ-build-DepRadar` and `osv`
 - [ ] PROGRESS.md entry stating the binary was removed and what replaces it
 - [ ] PR description includes `Closes #287`
 
 ## Notes
 
 - This is a breaking change for anyone with `scan` in a script. Say so in the PROGRESS entry (it doubles as the changelog) and give the replacement commands from the table above.
-- Don't confuse the binary with the `depradar scan` **subcommand**. The subcommand stays, and every other `"scan"` in `tests/cli.rs` refers to it.
+- Don't confuse the binary with the `Econ-build-DepRadar scan` **subcommand**. The subcommand stays, and every other `"scan"` in `tests/cli.rs` refers to it.

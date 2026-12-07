@@ -1,6 +1,6 @@
 # Finding severity model
 
-Every finding DepRadar reports — typosquat, vulnerability, or behavioral —
+Every finding Econ-build-DepRadar reports — typosquat, vulnerability, or behavioral —
 carries one of four severity levels: **low**, **medium**, **high**, or
 **critical**. This page defines what each level means, gives an example per
 [`FindingKind`](../src/model.rs) and per behavioral detector, and explains

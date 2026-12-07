@@ -1,6 +1,6 @@
 # Security Policy
 
-DepRadar has two halves with different risk profiles:
+Econ-build-DepRadar has two halves with different risk profiles:
 
 - **`contracts/deprader_router`** — a Soroban smart contract that locks and
   pays out bounty funds. A bug here can mean lost or misdirected funds.
@@ -14,7 +14,7 @@ responsibly.
 
 ## Supported Versions
 
-DepRadar is pre-1.0 and deployed on Stellar **testnet** only. Security fixes
+Econ-build-DepRadar is pre-1.0 and deployed on Stellar **testnet** only. Security fixes
 land on `main`; there are no maintained release branches yet.
 
 | Version        | Supported          |
@@ -69,11 +69,11 @@ Out of scope:
 ## Reporting Malicious Packages
 
 If you've found a malicious or typosquatted package *in a public registry*
-(rather than a bug in DepRadar), report it to the registry first —
+(rather than a bug in Econ-build-DepRadar), report it to the registry first —
 [npm](https://docs.npmjs.com/reporting-malware-in-an-npm-package),
 [PyPI](https://pypi.org/security/),
 [crates.io](https://crates.io/policies/security). Then feel free to open a
-regular issue here so DepRadar's detection can be checked against it.
+regular issue here so Econ-build-DepRadar's detection can be checked against it.
 
 ## Findings in scanned repositories
 

@@ -1,6 +1,6 @@
 # Day 6 — Lifecycle scripts in the repo's own `package.json`
 
-**Issue:** [#294](https://github.com/DepRadarOrg/DepRadar/issues/294) ·
+**Issue:** [#294](https://github.com/Econ-build/Econ-build-DepRadar/issues/294) ·
 **Depends on:** Day 5 (merged first) ·
 **Relevant files:** `src/behavioral/scripts.rs`, `src/behavioral/network.rs`
 
@@ -130,7 +130,7 @@ as an unexecuted string with an `example.invalid` URL.
 - **Existing fixtures in this repo.** `tests/fixtures/behavioral/*/package.json`
   already declares a `postinstall`. A repo-wide `package.json` walk will
   flag it, and that breaks Day 1's empty self-scan. Exclude
-  `tests/fixtures/**` in the repo's own `depradar.toml`, in line with
+  `tests/fixtures/**` in the repo's own `Econ-build-DepRadar.toml`, in line with
   whatever Days 3–5 decided. Don't hard-code the path.
 - **`frontend/` and `client/`.** Check that the real package files here
   produce only the findings you expect (none, or low). Record what they

@@ -140,7 +140,7 @@ the workspace tests after updating snapshots to confirm they pass.
 # Drips Integration Design
 
 Status: **Draft — awaiting maintainer review**
-Issue: [#146](https://github.com/DepRadarOrg/DepRadar/issues/146)
+Issue: [#146](https://github.com/Econ-build/Econ-build-DepRadar/issues/146)
 Last updated: 2025-01-01
 
 > **Review gate:** Per the acceptance criteria for #146, this document must be
@@ -152,7 +152,7 @@ Last updated: 2025-01-01
 
 ## 1. Background
 
-The DepRadar mission states that bounty payouts are routed through
+The Econ-build-DepRadar mission states that bounty payouts are routed through
 [Drips](https://www.drips.network/). Today, the router contract
 (`contracts/deprader_router/src/lib.rs`) pays a claimant directly: it transfers
 the bounty amount from the contract's balance to the claimant's address in a
@@ -468,8 +468,8 @@ Before this doc is considered final, confirm:
 
 ## 8. References
 
-- Issue #146: <https://github.com/DepRadarOrg/DepRadar/issues/146>
-- Contributing guide: <https://github.com/DepRadarOrg/DepRadar/blob/main/CONTRIBUTING.md>
+- Issue #146: <https://github.com/Econ-build/Econ-build-DepRadar/issues/146>
+- Contributing guide: <https://github.com/Econ-build/Econ-build-DepRadar/blob/main/CONTRIBUTING.md>
 - Drips documentation: <https://docs.drips.network/>
 - Drips website: <https://www.drips.network/>
 - Stellar Soroban documentation: <https://developers.stellar.org/docs/smart-contracts>

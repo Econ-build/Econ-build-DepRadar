@@ -1,6 +1,6 @@
 # Day 10 — Evil-merge detector
 
-**Issue:** [#298](https://github.com/DepRadarOrg/DepRadar/issues/298) ·
+**Issue:** [#298](https://github.com/Econ-build/Econ-build-DepRadar/issues/298) ·
 **Depends on:** Day 9 (merged first) ·
 **Relevant files:** `src/`
 

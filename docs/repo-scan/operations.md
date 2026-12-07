@@ -8,7 +8,7 @@ matches before treating them as confirmed findings.
 
 ```sh
 umask 077
-depradar repo-scan . > private-report.json
+Econ-build-DepRadar repo-scan . > private-report.json
 ```
 
 ## Nightly sweep
@@ -26,7 +26,7 @@ workspace.
 
 Confirm the finding, identify the affected project's private security contact
 from its security policy, and send them the report through that channel.
-For DepRadar itself, follow [DepRadar's security policy](../../SECURITY.md).
+For Econ-build-DepRadar itself, follow [Econ-build-DepRadar's security policy](../../SECURITY.md).
 Agree on a public release date with maintainers and record it only after they
 receive the report. Treat the report and receipt as private until that date.
 The CLI records your notification, requires at least seven days of embargo,
@@ -34,8 +34,8 @@ and binds the receipt to the exact report bytes.
 
 ```sh
 # Set EMBARGO_UNTIL to the agreed Unix timestamp before running this.
-depradar repo-disclose private-report.json receipt.json --embargo-until "$EMBARGO_UNTIL"
-depradar repo-publish private-report.json receipt.json > published-report.json
+Econ-build-DepRadar repo-disclose private-report.json receipt.json --embargo-until "$EMBARGO_UNTIL"
+Econ-build-DepRadar repo-publish private-report.json receipt.json > published-report.json
 ```
 
 The publish command returns an error and emits no report during the embargo
@@ -46,7 +46,7 @@ accurate.
 ## Badge
 
 ```sh
-depradar repo-badge published-report.json --public --receipt receipt.json > repo-scan.svg
+Econ-build-DepRadar repo-badge published-report.json --public --receipt receipt.json > repo-scan.svg
 ```
 
 A current clean scan produces `clean`. A current released report with
@@ -71,7 +71,7 @@ report's embargo expires. The router retains the SHA-256 hash for
 `bounty_proof` lookups.
 
 ```sh
-depradar repo-bounty private-report.json --finding 0 --receipt receipt.json \
+Econ-build-DepRadar repo-bounty private-report.json --finding 0 --receipt receipt.json \
   --issue-ref "$PUBLIC_ADVISORY" --router "$ROUTER" --source "$IDENTITY" \
   --token "$TOKEN" --amount "$STROOPS" --deadline "$DEADLINE"
 ```
@@ -86,7 +86,7 @@ bytes. Obtain the base64-encoded raw Ed25519 public key through a trusted
 channel before configuring the scanner.
 
 ```sh
-depradar repo-scan . --update-rules --rules-url "$RULES_URL" \
+Econ-build-DepRadar repo-scan . --update-rules --rules-url "$RULES_URL" \
   --rules-public-key "$PUBLIC_KEY" > private-report.json
 ```
 

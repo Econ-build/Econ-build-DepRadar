@@ -8,7 +8,7 @@ members = [
 [workspace.dependencies]
 soroban-sdk = "22.0.0"
 
-# Root crate: the off-chain side of DepRadar (crawler + scanner modules).
+# Root crate: the off-chain side of Econ-build-DepRadar (crawler + scanner modules).
 # The on-chain bounty router lives in its own crate under contracts/.
 [package]
 name = "deprader"
@@ -16,14 +16,14 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 publish = false
-description = "DepRadar off-chain crawler/scanner toolkit"
+description = "Econ-build-DepRadar off-chain crawler/scanner toolkit"
 
 [lib]
 path = "src/lib.rs"
 
 [[bin]]
-name = "depradar"
-path = "src/bin/depradar.rs"
+name = "Econ-build-DepRadar"
+path = "src/bin/Econ-build-DepRadar.rs"
 
 [features]
 # Non-blocking OSV client (`query_osv_async` / `query_osv_batch_async`).

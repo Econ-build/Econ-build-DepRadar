@@ -1,10 +1,10 @@
 # Architecture
 
-This document describes how DepRadar components fit together and how data moves through the system.
+This document describes how Econ-build-DepRadar components fit together and how data moves through the system.
 
 ## System Overview
 
-DepRadar is built around three independent layers:
+Econ-build-DepRadar is built around three independent layers:
 
 1. **Off-chain detection** — crawlers discover packages, scanners evaluate them
 2. **On-chain registry** — the Bounty Router contract locks funds and pays out
@@ -37,9 +37,9 @@ The Soroban smart contract on Stellar that locks funds, records claims, and pays
 
 A React app that reads the contract's public state (`bounty_count`, `get_bounty`, `get_claim`) via Stellar RPC. It lists every bounty, shows claim details, and displays live stats (total paid out, bounties funded). The dashboard holds no keys and submits no transactions — it's a pure read-only view.
 
-### CLI (`src/bin/depradar.rs`)
+### CLI (`src/bin/Econ-build-DepRadar.rs`)
 
-A command-line interface for scanning lockfiles (`depradar scan <lockfile>`), explaining advisories (`depradar explain <CVE-id>`), and generating shell completions. The CLI calls `pipeline::scan_lockfile` and respects a `depradar.toml` config file.
+A command-line interface for scanning lockfiles (`Econ-build-DepRadar scan <lockfile>`), explaining advisories (`Econ-build-DepRadar explain <CVE-id>`), and generating shell completions. The CLI calls `pipeline::scan_lockfile` and respects a `Econ-build-DepRadar.toml` config file.
 
 ### Client (`client/`)
 
@@ -58,14 +58,14 @@ A lockfile scan runs all detection checks and produces a report:
 ```mermaid
 sequenceDiagram
     participant User
-    participant CLI as depradar CLI
+    participant CLI as Econ-build-DepRadar CLI
     participant Pipeline as pipeline::scan_lockfile
     participant Lockfile as lockfile parser
     participant Typo as typosquat scanner
     participant CVE as OSV client
     participant Report as report renderer
 
-    User->>CLI: depradar scan package-lock.json
+    User->>CLI: Econ-build-DepRadar scan package-lock.json
     CLI->>Pipeline: scan_lockfile(path, opts)
     Pipeline->>Lockfile: parse(path)
     Lockfile-->>Pipeline: Vec<Dependency>

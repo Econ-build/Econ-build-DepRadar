@@ -1,6 +1,6 @@
-# Contributing to DepRadar
+# Contributing to Econ-build-DepRadar
 
-Thanks for helping improve DepRadar! This guide covers the basics for getting a change merged.
+Thanks for helping improve Econ-build-DepRadar! This guide covers the basics for getting a change merged.
 
 ## Before you start
 

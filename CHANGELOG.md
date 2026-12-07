@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This changelog is generated with [git-cliff](https://github.com/orhun/git-cliff)
 from [Conventional Commits](https://www.conventionalcommits.org/).
 
-See the [RepoGuard roadmap](https://github.com/DepRadarOrg/DepRadar/blob/main/ROADMAP.md)
+See the [RepoGuard roadmap](https://github.com/Econ-build/Econ-build-DepRadar/blob/main/ROADMAP.md)
 for the release plan behind these versions.
 
 ## [Unreleased]
@@ -23,7 +23,7 @@ for the release plan behind these versions.
 - Add `cliff.toml` configuration for conventional commits
 - Add `CHANGELOG.md` generated from the full git history
 - Add release workflow on `v*` tags that creates a GitHub Release with the changelog section
-- Link the [RepoGuard roadmap](https://github.com/DepRadarOrg/DepRadar/blob/main/ROADMAP.md) from release notes
+- Link the [RepoGuard roadmap](https://github.com/Econ-build/Econ-build-DepRadar/blob/main/ROADMAP.md) from release notes
 
 <!--
 The sections below are populated by `git cliff -o CHANGELOG.md` once the

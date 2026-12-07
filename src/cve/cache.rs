@@ -28,7 +28,7 @@ struct EpssEntry {
     scores: BTreeMap<String, f64>,
 }
 
-/// Summary of the on-disk cache, as reported by `depradar cache info`.
+/// Summary of the on-disk cache, as reported by `Econ-build-DepRadar cache info`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CacheInfo {
     pub path: PathBuf,
@@ -37,14 +37,14 @@ pub struct CacheInfo {
 }
 
 /// The base cache directory: `$DEPRADAR_CACHE_DIR` if set, otherwise
-/// `<OS cache dir>/depradar`, or `None` if neither is available.
+/// `<OS cache dir>/Econ-build-DepRadar`, or `None` if neither is available.
 pub fn cache_root() -> Option<PathBuf> {
     if let Some(dir) = std::env::var_os(CACHE_DIR_ENV) {
         if !dir.is_empty() {
             return Some(PathBuf::from(dir));
         }
     }
-    Some(dirs::cache_dir()?.join("depradar"))
+    Some(dirs::cache_dir()?.join("Econ-build-DepRadar"))
 }
 
 /// The OSV cache directory: `<cache root>/osv`.

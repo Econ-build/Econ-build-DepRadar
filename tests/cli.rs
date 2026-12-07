@@ -1,4 +1,4 @@
-//! End-to-end tests for the `depradar` binary (and the deprecated `scan`
+//! End-to-end tests for the `Econ-build-DepRadar` binary (and the deprecated `scan`
 //! alias). Every scan runs with `--offline` so no test touches the network.
 
 use std::path::{Path, PathBuf};
@@ -6,8 +6,8 @@ use std::path::{Path, PathBuf};
 use assert_cmd::Command;
 use serde_json::Value;
 
-fn depradar() -> Command {
-    Command::cargo_bin("depradar").unwrap()
+fn Econ-build-DepRadar() -> Command {
+    Command::cargo_bin("Econ-build-DepRadar").unwrap()
 }
 
 fn fixture(relative: &str) -> PathBuf {
@@ -29,7 +29,7 @@ fn stdout_json(output: &std::process::Output) -> Value {
 
 #[test]
 fn name_output_matches_the_legacy_scan_binary() {
-    let new = depradar().args(["name", "expresss"]).output().unwrap();
+    let new = Econ-build-DepRadar().args(["name", "expresss"]).output().unwrap();
     let old = Command::cargo_bin("scan")
         .unwrap()
         .arg("expresss")
@@ -48,22 +48,22 @@ fn name_output_matches_the_legacy_scan_binary() {
 
 #[test]
 fn help_text_matches_snapshot() {
-    let output = depradar().arg("--help").output().unwrap();
+    let output = Econ-build-DepRadar().arg("--help").output().unwrap();
     assert!(output.status.success());
     let actual = String::from_utf8_lossy(&output.stdout)
-        .replace("depradar.exe", "depradar")
+        .replace("Econ-build-DepRadar.exe", "Econ-build-DepRadar")
         .replace("\r\n", "\n");
     let expected = include_str!("snapshots/depradar-help.txt").replace("\r\n", "\n");
     assert_eq!(
         actual, expected,
         "help text changed; if that's intended, regenerate the snapshot with \
-         `cargo run --bin depradar -- --help > tests/snapshots/depradar-help.txt`"
+         `cargo run --bin Econ-build-DepRadar -- --help > tests/snapshots/depradar-help.txt`"
     );
 }
 
 #[test]
 fn name_json_is_one_document() {
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .args(["--format", "json", "name", "expresss"])
         .output()
         .unwrap();
@@ -78,7 +78,7 @@ fn name_json_is_one_document() {
 
 #[test]
 fn scan_dir_json_groups_findings_by_lockfile() {
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .args(["scan", "--offline", "--format", "json"])
         .arg(fixture("npm-basic"))
         .output()
@@ -102,7 +102,7 @@ fn scan_dir_json_groups_findings_by_lockfile() {
 
 #[test]
 fn scan_dir_scans_npm_shrinkwrap() {
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .args(["scan", "--offline", "--format", "json"])
         .arg(fixture("npm-shrinkwrap"))
         .output()
@@ -125,7 +125,7 @@ fn scan_dir_scans_npm_shrinkwrap() {
 
 #[test]
 fn scan_file_text_reports_findings() {
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .args(["scan", "--offline"])
         .arg(fixture("pypi-basic/requirements.txt"))
         .output()
@@ -137,7 +137,7 @@ fn scan_file_text_reports_findings() {
 
 #[test]
 fn scan_reports_unpinned_requirements_in_text_and_json() {
-    let text = depradar()
+    let text = Econ-build-DepRadar()
         .args(["scan", "--offline"])
         .arg(fixture("pypi-unpinned/requirements.txt"))
         .output()
@@ -145,7 +145,7 @@ fn scan_reports_unpinned_requirements_in_text_and_json() {
     let stdout = String::from_utf8_lossy(&text.stdout);
     assert!(stdout.contains("2 unpinned"), "{stdout}");
 
-    let json = depradar()
+    let json = Econ-build-DepRadar()
         .args(["--format", "json", "scan", "--offline"])
         .arg(fixture("pypi-unpinned/requirements.txt"))
         .output()
@@ -161,7 +161,7 @@ fn scan_reports_unpinned_requirements_in_text_and_json() {
 
 #[test]
 fn scan_error_in_json_mode_still_prints_one_document() {
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .args([
             "--format",
             "json",
@@ -178,13 +178,13 @@ fn scan_error_in_json_mode_still_prints_one_document() {
 
 #[test]
 fn missing_subcommand_is_a_usage_error() {
-    let output = depradar().output().unwrap();
+    let output = Econ-build-DepRadar().output().unwrap();
     assert_eq!(output.status.code(), Some(2));
 }
 
 #[test]
 fn name_reads_newline_separated_names_from_stdin() {
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .args(["name", "-"])
         .write_stdin("expresss\n# a comment\n\nreact\nlodahs\n")
         .output()
@@ -203,7 +203,7 @@ fn name_reads_newline_separated_names_from_stdin() {
 
 #[test]
 fn name_stdin_json_is_one_array_document() {
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .args(["--format", "json", "name", "-"])
         .write_stdin("expresss\nreact\nlodahs\n")
         .output()
@@ -220,14 +220,14 @@ fn name_stdin_json_is_one_array_document() {
     assert_eq!(results[2]["candidate"], "lodahs");
 }
 
-// ── depradar.toml config file tests ──────────────────────────────────────────
+// ── Econ-build-DepRadar.toml config file tests ──────────────────────────────────────────
 
 #[test]
 fn config_file_format_json_is_used_when_no_flag() {
     let dir = tempfile::tempdir().unwrap();
-    std::fs::write(dir.path().join("depradar.toml"), r#"format = "json""#).unwrap();
+    std::fs::write(dir.path().join("Econ-build-DepRadar.toml"), r#"format = "json""#).unwrap();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .current_dir(dir.path())
         .args(["scan", "--offline"])
         .arg(fixture("npm-basic"))
@@ -243,9 +243,9 @@ fn config_file_format_json_is_used_when_no_flag() {
 fn cli_format_flag_overrides_config_file() {
     let dir = tempfile::tempdir().unwrap();
     // Config file says json, but the CLI flag says text.
-    std::fs::write(dir.path().join("depradar.toml"), r#"format = "json""#).unwrap();
+    std::fs::write(dir.path().join("Econ-build-DepRadar.toml"), r#"format = "json""#).unwrap();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .current_dir(dir.path())
         .args(["--format", "text", "scan", "--offline"])
         .arg(fixture("npm-basic"))
@@ -263,9 +263,9 @@ fn cli_format_flag_overrides_config_file() {
 #[test]
 fn config_file_fail_on_none_exits_zero_even_with_findings() {
     let dir = tempfile::tempdir().unwrap();
-    std::fs::write(dir.path().join("depradar.toml"), r#"fail_on = "none""#).unwrap();
+    std::fs::write(dir.path().join("Econ-build-DepRadar.toml"), r#"fail_on = "none""#).unwrap();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .current_dir(dir.path())
         .args(["scan", "--offline"])
         .arg(fixture("npm-basic"))
@@ -284,9 +284,9 @@ fn config_file_fail_on_none_exits_zero_even_with_findings() {
 fn cli_fail_on_flag_overrides_config_file_none() {
     let dir = tempfile::tempdir().unwrap();
     // Config says none (never fail), but CLI says high → should fail.
-    std::fs::write(dir.path().join("depradar.toml"), r#"fail_on = "none""#).unwrap();
+    std::fs::write(dir.path().join("Econ-build-DepRadar.toml"), r#"fail_on = "none""#).unwrap();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .current_dir(dir.path())
         .args(["--fail-on", "high", "scan", "--offline"])
         .arg(fixture("npm-basic"))
@@ -308,12 +308,12 @@ fn config_file_exclude_skips_matching_paths() {
     let fixture_path = fixture("npm-basic");
     let pattern = fixture_path.to_string_lossy().replace('\\', "/");
     std::fs::write(
-        dir.path().join("depradar.toml"),
+        dir.path().join("Econ-build-DepRadar.toml"),
         format!(r#"exclude = ["{pattern}"]"#),
     )
     .unwrap();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .current_dir(dir.path())
         .args(["scan", "--offline"])
         .arg(&fixture_path)
@@ -333,12 +333,12 @@ fn cli_exclude_flag_overrides_config_file() {
     let dir = tempfile::tempdir().unwrap();
     // Config excludes everything with "nonexistent" — should not affect the scan.
     std::fs::write(
-        dir.path().join("depradar.toml"),
+        dir.path().join("Econ-build-DepRadar.toml"),
         r#"exclude = ["nonexistent/**"]"#,
     )
     .unwrap();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .current_dir(dir.path())
         // Provide --exclude that matches nothing — scan should still find the typosquat.
         .args(["scan", "--offline", "--exclude", "nothing/**"])
@@ -356,8 +356,8 @@ fn cli_exclude_flag_overrides_config_file() {
 
 #[test]
 fn missing_config_file_uses_defaults() {
-    // No depradar.toml → all defaults: format=text, fail_on=high.
-    let output = depradar()
+    // No Econ-build-DepRadar.toml → all defaults: format=text, fail_on=high.
+    let output = Econ-build-DepRadar()
         .args(["scan", "--offline"])
         .arg(fixture("npm-basic"))
         .output()
@@ -376,9 +376,9 @@ fn missing_config_file_uses_defaults() {
 #[test]
 fn invalid_config_file_exits_with_code_2() {
     let dir = tempfile::tempdir().unwrap();
-    std::fs::write(dir.path().join("depradar.toml"), "[[invalid{{{").unwrap();
+    std::fs::write(dir.path().join("Econ-build-DepRadar.toml"), "[[invalid{{{").unwrap();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .current_dir(dir.path())
         .args(["scan", "--offline"])
         .arg(fixture("npm-basic"))
@@ -388,19 +388,19 @@ fn invalid_config_file_exits_with_code_2() {
     assert_eq!(
         output.status.code(),
         Some(2),
-        "invalid depradar.toml should exit 2"
+        "invalid Econ-build-DepRadar.toml should exit 2"
     );
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(
-        stderr.contains("depradar.toml"),
-        "error message should mention depradar.toml: {stderr}"
+        stderr.contains("Econ-build-DepRadar.toml"),
+        "error message should mention Econ-build-DepRadar.toml: {stderr}"
     );
 }
 
 #[test]
 fn completions_outputs_non_empty_script_for_each_shell() {
     for shell in ["bash", "zsh", "fish", "powershell"] {
-        let output = depradar().args(["completions", shell]).output().unwrap();
+        let output = Econ-build-DepRadar().args(["completions", shell]).output().unwrap();
         assert!(
             output.status.success(),
             "completions for {shell} failed: {}",
@@ -412,19 +412,19 @@ fn completions_outputs_non_empty_script_for_each_shell() {
             "expected non-empty completion script for {shell}"
         );
         assert!(
-            stdout.contains("depradar"),
-            "expected completion script for {shell} to reference `depradar`"
+            stdout.contains("Econ-build-DepRadar"),
+            "expected completion script for {shell} to reference `Econ-build-DepRadar`"
         );
     }
 }
 
 #[test]
 fn completions_rejects_unknown_shell() {
-    let output = depradar().args(["completions", "tcsh"]).output().unwrap();
+    let output = Econ-build-DepRadar().args(["completions", "tcsh"]).output().unwrap();
     assert_eq!(output.status.code(), Some(2));
 }
 
-// ── depradar explain tests ───────────────────────────────────────────────────
+// ── Econ-build-DepRadar explain tests ───────────────────────────────────────────────────
 
 /// Canned OSV advisory served by the mock server for `GET /v1/vulns/{id}`.
 const EXPLAIN_ADVISORY_JSON: &str = r#"{
@@ -477,7 +477,7 @@ fn start_mock_osv_server() -> mockito::ServerGuard {
 fn explain_text_prints_advisory_details() {
     let server = start_mock_osv_server();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .env("DEPRADAR_OSV_BASE_URL", server.url())
         .args(["explain", "GHSA-aaaa-bbbb-cccc"])
         .output()
@@ -513,7 +513,7 @@ fn explain_text_prints_advisory_details() {
 fn explain_json_is_one_document() {
     let server = start_mock_osv_server();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .env("DEPRADAR_OSV_BASE_URL", server.url())
         .args(["--format", "json", "explain", "GHSA-aaaa-bbbb-cccc"])
         .output()
@@ -542,7 +542,7 @@ fn explain_json_is_one_document() {
 fn explain_unknown_advisory_exits_with_code_2() {
     let server = start_mock_osv_server();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .env("DEPRADAR_OSV_BASE_URL", server.url())
         .args(["explain", "GHSA-0000-0000-0000"])
         .output()
@@ -555,11 +555,11 @@ fn explain_unknown_advisory_exits_with_code_2() {
     );
 }
 
-// ── depradar cache tests ─────────────────────────────────────────────────────
+// ── Econ-build-DepRadar cache tests ─────────────────────────────────────────────────────
 
 /// Points the binary at `dir` as its OSV cache directory.
 fn cache_dir_command(dir: &Path) -> Command {
-    let mut cmd = depradar();
+    let mut cmd = Econ-build-DepRadar();
     cmd.env("DEPRADAR_CACHE_DIR", dir);
     cmd
 }
@@ -728,7 +728,7 @@ fn scan_deep_reports_malicious_postinstall_from_mock_registry() {
         .with_body(malicious_tarball())
         .create();
 
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .env("DEPRADAR_NPM_REGISTRY_URL", server.url())
         .args(["--format", "json", "scan", "--deep"])
         .arg(fixture("npm-deep"))
@@ -779,7 +779,7 @@ fn scan_json_includes_epss_score_from_mock_server() {
         .create();
 
     let cache = tempfile::tempdir().unwrap();
-    let output = depradar()
+    let output = Econ-build-DepRadar()
         .env("DEPRADAR_OSV_BASE_URL", server.url())
         .env("DEPRADAR_EPSS_BASE_URL", server.url())
         .env("DEPRADAR_CACHE_DIR", cache.path())

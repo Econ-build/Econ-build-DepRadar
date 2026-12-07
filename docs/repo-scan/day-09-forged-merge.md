@@ -1,6 +1,6 @@
 # Day 9 — Forged-merge detector
 
-**Issue:** [#297](https://github.com/DepRadarOrg/DepRadar/issues/297) ·
+**Issue:** [#297](https://github.com/Econ-build/Econ-build-DepRadar/issues/297) ·
 **Depends on:** Day 8 (merged first) ·
 **Relevant files:** `src/`
 

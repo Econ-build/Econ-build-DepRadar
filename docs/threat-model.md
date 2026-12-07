@@ -1,6 +1,6 @@
 # Threat Model — Bounty Router
 
-This document describes the security properties of the DepRadar Bounty Router contract, what it protects against, and what it relies on.
+This document describes the security properties of the Econ-build-DepRadar Bounty Router contract, what it protects against, and what it relies on.
 
 ## Scope
 
@@ -66,7 +66,7 @@ The admin is the only trusted party. The contract design assumes the admin acts 
 - Refuse the `release` transfer, leaving the bounty stuck in "released" state with funds still locked.
 - Refuse the `cancel_bounty` refund, preventing the creator from recovering funds.
 
-**Open work:** Token allowlist — admin can mark tokens as trusted, and `create_bounty` rejects disallowed tokens. See [#121](https://github.com/DepRadarOrg/DepRadar/issues/121), [#122](https://github.com/DepRadarOrg/DepRadar/issues/122).
+**Open work:** Token allowlist — admin can mark tokens as trusted, and `create_bounty` rejects disallowed tokens. See [#121](https://github.com/Econ-build/Econ-build-DepRadar/issues/121), [#122](https://github.com/Econ-build/Econ-build-DepRadar/issues/122).
 
 **Operational mitigation:** Dashboard and documentation should warn funders to only use well-known tokens (native XLM, USDC, established assets). Testnet uses native XLM Stellar Asset Contract.
 
@@ -178,7 +178,7 @@ A reentrant call would see the updated status and fail with `BountyAlreadyClosed
 
 ## Responsible Disclosure
 
-If you discover a vulnerability in the Bounty Router or any other DepRadar component, please report it privately via GitHub Security Advisories. See [SECURITY.md](../SECURITY.md) for details.
+If you discover a vulnerability in the Bounty Router or any other Econ-build-DepRadar component, please report it privately via GitHub Security Advisories. See [SECURITY.md](../SECURITY.md) for details.
 
 ## References
 

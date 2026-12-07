@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-scanner=${1:?path to depradar}
+scanner=${1:?path to Econ-build-DepRadar}
 repos=${2:?repository list}
 output=${3:?encrypted output file}
 : "${SWEEP_AGE_RECIPIENT:?configure an age recipient for the disclosure team}"
